@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>At-Home Workout Program</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app {
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    background: #1b1b1b;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  button {
+    background: #2a2a2a;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #444;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .workouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .card {
+    background: #1b1b1b;
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .card h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+  }
+
+  ul {
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+
+<body>
+<div class="app">
+  <h1>🏠 At-Home Workout Program</h1>
+
+  <div class="stats">
+    <div class="stat">
+      <div>⏱️ Time</div>
+      <strong id="time">00:00</strong>
+    </div>
+    <div class="stat">
+      <div>🔥 Calories</div>
+      <strong id="calories">0</strong>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="startWorkout()">Start</button>
+    <button onclick="pauseWorkout()">Pause</button>
+    <button onclick="resetWorkout()">Reset</button>
+  </div>
+
+  <div class="workouts">
+    <div class="card">
+      <h2>💪 Arms (Dumbbells / Bands)</h2>
+      <ul>
+        <li>Bicep Curls – 3×12</li>
+        <li>Tricep Dips – 3×10</li>
+        <li>Shoulder Press – 3×12</li>
+        <li>Lateral Raises – 3×10</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🦵 Legs</h2>
+      <ul>
+        <li>Bodyweight Squats – 3×15</li>
+        <li>Reverse Lunges – 3×10 each</li>
+        <li>Wall Sit – 3×30s</li>
+        <li>Calf Raises – 3×20</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🍑 Glutes (Butt)</h2>
+      <ul>
+        <li>Glute Bridges – 3×15</li>
+        <li>Hip Thrusts – 3×12</li>
+        <li>Donkey Kicks – 3×12</li>
+        <li>Fire Hydrants – 3×12</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🔥 Core</h2>
+      <ul>
+        <li>Plank – 3×30s</li>
+        <li>Russian Twists – 3×20</li>
+        <li>Leg Raises – 3×12</li>
+        <li>Dead Bugs – 3×10</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+let timer = null;
+let seconds = 0;
+let calories = 0;
+let running = false;
+
+// rough estimate: ~7 calories per minute
+const CALORIES_PER_SECOND = 7 / 60;
+
+function updateDisplay() {
+  const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const sec = String(seconds % 60).padStart(2, "0");
+  document.getElementById("time").textContent = `${min}:${sec}`;
+  document.getElementById("calories").textContent = Math.floor(calories);
+}
+
+function startWorkout() {
+  if (running) return;
+  running = true;
+
+  timer = setInterval(() => {
+    seconds++;
+    calories += CALORIES_PER_SECOND;
+    updateDisplay();
+  }, 1000);
+}
+
+function pauseWorkout() {
+  running = false;
+  clearInterval(timer);
+}
+
+function resetWorkout() {
+  pauseWorkout();
+  seconds = 0;
+  calories = 0;
+  updateDisplay();
+}
+
+updateDisplay();
+</script>
+</body>
+</html>
